@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoTravel - Book Your Trip</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="home.html">
+      <i class="fas fa-plane-departure fa-2x me-2" style="color:#ff6f61;"></i>GoTravel
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="home.html#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link active" href="booking.html">Book Trip</a></li>
+        <li class="nav-item"><a class="nav-link text-danger" href="index.html" onclick="logoutUser()">Logout</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="container mt-5 pt-5 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="booking-card p-4 shadow-sm rounded">
+        <h2 class="text-center mb-3" style="color:#ff6f61;">Book Your Trip</h2>
+        <p class="text-center text-muted mb-4">Fill in your details to plan your next adventure!</p>
+
+        <form id="bookingForm">
+          <div class="mb-3">
+            <label for="name" class="form-label" style="color:#ff6f61;">Name</label>
+            <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label" style="color:#ff6f61;">Email</label>
+            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+          </div>
+          <div class="mb-3">
+            <label for="destination" class="form-label" style="color:#ff6f61;">Destination</label>
+            <select id="destination" class="form-select" required>
+              <option value="">Choose your destination</option>
+              <option value="Paris">Paris,France</option>
+              <option value="Tokyo">Tokyo,Japan</option>
+              <option value="Bali">Bali,Indonesia</option>
+			  <option value="Bali">Maldives</option>
+			  <option value="Bali">Rome,Italy</option>
+			  <option value="Bali">New York,USA</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="date" class="form-label" style="color:#ff6f61;">Date</label>
+            <input type="date" id="date" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-gradient w-100 mb-2"><i class="fas fa-plane"></i> Confirm Booking</button>
+          <button type="reset" class="btn btn-gradient w-100"><i class="fas fa-undo"></i> Reset</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Booking Confirmation Modal -->
+<div id="confirmationModal" class="modal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Booking Confirmation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Booking ID:</strong> <span id="bookingId"></span></p>
+        <p><strong>Name:</strong> <span id="confirmName"></span></p>
+        <p><strong>Email:</strong> <span id="confirmEmail"></span></p>
+        <p><strong>Destination:</strong> <span id="confirmDestination"></span></p>
+        <p><strong>Date:</strong> <span id="confirmDate"></span></p>
+        <p class="text-success fw-bold">Your booking has been confirmed!</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-gradient w-100" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Footer -->
+  <footer class="mt-auto text-center py-2 bg-dark border-top">
+    © 2025 GoTravel | Designed by GoTravel Team
+  </footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function logoutUser(){
+  localStorage.removeItem("username");
+  window.location.href="index.html";
+}
+
+const form = document.getElementById('bookingForm');
+const modal = new bootstrap.Modal(document.getElementById('confirmationModal'));
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Fill modal with form data
+  document.getElementById('bookingId').textContent = Math.floor(Math.random() * 1000000);
+  document.getElementById('confirmName').textContent = document.getElementById('name').value;
+  document.getElementById('confirmEmail').textContent = document.getElementById('email').value;
+  document.getElementById('confirmDestination').textContent = document.getElementById('destination').value;
+  document.getElementById('confirmDate').textContent = document.getElementById('date').value;
+
+  // Show confirmation modal
+  modal.show();
+});
+</script>
+
+</body>
+</html>

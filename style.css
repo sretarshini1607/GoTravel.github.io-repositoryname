@@ -1,0 +1,237 @@
+/* ===================== GENERAL ===================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  scroll-behavior: smooth;
+  min-height: 100vh;
+  background-color: #f9f9f9;
+}
+
+/* ===================== NAVBAR ===================== */
+.navbar {
+  transition: all 0.3s ease-in-out;
+}
+
+.navbar-brand i {
+  margin-right: 8px;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: #555;
+  transition: color 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #ff6f61 !important;
+}
+
+/* ===================== LOGIN PAGE ===================== */
+body.login-body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #ff8a65, #ff6f61);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.login-container {
+  background: linear-gradient(145deg, #fff0f5, #ffe5e0);
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 0 25px rgba(255, 111, 97, 0.5);
+  text-align: center;
+  z-index: 1;
+}
+
+.login-container h2 {
+  color: #ff6f61;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.form-label {
+  color: #ff6f61;
+  font-weight: 500;
+}
+
+.form-control {
+  border: 2px solid #ff6f61;
+  border-radius: 10px;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 5px #ff6f61;
+  border-color: #ff6f61;
+}
+
+.btn-gradient {
+  background: linear-gradient(90deg, #ff6f61, #ff8a65);
+  border: none;
+  color: #fff;
+  border-radius: 30px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gradient:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 111, 97, 0.5);
+}
+
+/* ===================== HOME PAGE ===================== */
+#welcomeUser {
+  color: #ff6f61;
+}
+
+.float-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  border-radius: 20px;
+  background: #fff;
+  border: none;
+  overflow: hidden;
+}
+
+.float-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(255, 111, 97, 0.4);
+}
+
+.float-card h5 {
+  color: #ff6f61;
+}
+
+.float-card i {
+  transition: transform 0.3s ease;
+}
+
+.float-card:hover i {
+  transform: scale(1.2);
+}
+
+/* ===================== GALLERY PAGE ===================== */
+.row.g-4 {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.col-md-4 {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 1rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 15px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 6px 20px rgba(255, 111, 97, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  flex: 1;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 20px rgba(255, 111, 97, 0.3);
+}
+
+.card img {
+  height: 250px;
+  object-fit: cover;
+}
+
+.card-body {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-weight: 600;
+  color: #ff6f61;
+}
+
+/* ===================== CAROUSEL ===================== */
+#carouselDestinations {
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+#carouselDestinations .carousel-item img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 15px;
+  display: block;
+}
+
+.card img:hover {
+  transform: scale(1.05);
+  transition: transform 0.4s ease;
+}
+
+/* ===================== BOOKING PAGE ===================== */
+.booking-card {
+  background-color: #fff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(255, 111, 97, 0.2);
+}
+
+.booking-card h2 {
+  color: #ff6f61;
+}
+
+.booking-card label {
+  color: #ff6f61;
+}
+
+.modal-title {
+  color: #ff6f61;
+}
+
+.modal-body .text-success {
+  color: #ff6f61;
+}
+
+/* ===================== BUTTONS ===================== */
+.btn-secondary {
+  background: #ffb347;
+  color: #fff;
+  border: none;
+}
+
+.btn-secondary:hover {
+  background: #ff9e3d;
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-size: 0.9rem;
+  background-color: #ff6f61; /* orange footer */
+  border-top: 1px solid #ee5c4d;
+  padding: 10px 0;
+}
